@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+
+# Visual Studio solution (new .slnx format — .sln is the primary file)
+*.slnx
+
+# Secrets — never commit
+appsettings.Production.json
+secrets.json
+
+# Terraform — provider cache and state files contain resource IDs and account info
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfvars
+# NOTE: terraform/.terraform.lock.hcl IS committed (provider dependency lock file)
+
+# AWS credentials
+.aws/
+aws-credentials*

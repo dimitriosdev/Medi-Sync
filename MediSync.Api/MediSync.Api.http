@@ -1,0 +1,47 @@
+@MediSync.Api_HostAddress = https://localhost:7199
+
+### Post a single telemetry record
+POST {{MediSync.Api_HostAddress}}/telemetry
+Content-Type: application/json
+
+{
+  "patientId": "P-001",
+  "heartRate": 78,
+  "oxygenLevel": 98.5,
+  "timestamp": "2026-03-11T10:00:00Z"
+}
+
+###
+
+### Post a second record (different patient)
+POST {{MediSync.Api_HostAddress}}/telemetry
+Content-Type: application/json
+
+{
+  "patientId": "P-002",
+  "heartRate": 95,
+  "oxygenLevel": 94.1,
+  "timestamp": "2026-03-11T10:01:00Z"
+}
+
+###
+
+### Burst — fire multiple records to observe parallel processing and Polly retries in the console
+POST {{MediSync.Api_HostAddress}}/telemetry
+Content-Type: application/json
+
+{ "patientId": "P-003", "heartRate": 61, "oxygenLevel": 99.0, "timestamp": "2026-03-11T10:02:00Z" }
+
+###
+
+POST {{MediSync.Api_HostAddress}}/telemetry
+Content-Type: application/json
+
+{ "patientId": "P-004", "heartRate": 110, "oxygenLevel": 91.3, "timestamp": "2026-03-11T10:03:00Z" }
+
+###
+
+POST {{MediSync.Api_HostAddress}}/telemetry
+Content-Type: application/json
+
+{ "patientId": "P-005", "heartRate": 72, "oxygenLevel": 97.8, "timestamp": "2026-03-11T10:04:00Z" }
